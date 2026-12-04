@@ -1,1 +1,1 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Logout.aspx.cs" Inherits="EventPortal.LogoutPage" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Logout.aspx.cs" Inherits="EventHub.LogoutPage" %>

@@ -1,0 +1,2 @@
+C:\Users\MINH TIEN\git\copilot-worktrees\wweb\23b1001p0646-coder-legendary-engine\obj\Debug\EventPortal.csproj.AssemblyReference.cache
+C:\Users\MINH TIEN\git\copilot-worktrees\wweb\23b1001p0646-coder-legendary-engine\obj\Debug\EventPortal.csproj.CoreCompileInputs.cache

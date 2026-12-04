@@ -1,7 +1,7 @@
 using System;
-using EventPortal.Services;
+using EventHub.Services;
 
-namespace EventPortal.Admin
+namespace EventHub.Admin
 {
     public partial class EventsPage : System.Web.UI.Page
     {

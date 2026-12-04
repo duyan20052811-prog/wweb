@@ -1,10 +1,10 @@
 using System;
 using System.Globalization;
 using System.Web;
-using EventPortal.Models;
-using EventPortal.Services;
+using EventHub.Models;
+using EventHub.Services;
 
-namespace EventPortal.Admin
+namespace EventHub.Admin
 {
     public partial class EventEditPage : System.Web.UI.Page
     {

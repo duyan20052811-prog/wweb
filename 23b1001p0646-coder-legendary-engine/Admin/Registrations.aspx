@@ -1,4 +1,4 @@
-<%@ Page Title="Danh sách đăng ký" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Registrations.aspx.cs" Inherits="EventPortal.Admin.RegistrationsPage" %>
+<%@ Page Title="Danh sách đăng ký" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="Registrations.aspx.cs" Inherits="EventHub.Admin.RegistrationsPage" %>
 <asp:Content ID="Title" ContentPlaceHolderID="TitleContent" runat="server">Danh sách đăng ký</asp:Content>
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">

@@ -1,4 +1,4 @@
-<%@ Page Title="Khởi tạo quản trị" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Setup.aspx.cs" Inherits="EventPortal.SetupPage" %>
+<%@ Page Title="Khởi tạo quản trị" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="Setup.aspx.cs" Inherits="EventHub.SetupPage" %>
 <asp:Content ID="Title" ContentPlaceHolderID="TitleContent" runat="server">Khởi tạo tài khoản quản trị</asp:Content>
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
     <section class="form-panel mx-auto">

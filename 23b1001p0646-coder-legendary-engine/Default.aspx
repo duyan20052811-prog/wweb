@@ -1,29 +1,36 @@
-<%@ Page Title="Sự kiện sắp tới" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="EventPortal.DefaultPage" %>
-<asp:Content ID="Title" ContentPlaceHolderID="TitleContent" runat="server">Sự kiện sắp tới</asp:Content>
+<%@ Page Title="Sự kiện nội bộ" Language="C#" MasterPageFile="~/Site.Master" %>
+<asp:Content ID="Title" ContentPlaceHolderID="TitleContent" runat="server">Sự kiện nội bộ</asp:Content>
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
-    <header class="mb-4 mb-lg-5">
-        <p class="text-uppercase text-secondary small fw-semibold mb-2">Kết nối và tham gia</p>
-        <h1 class="page-heading display-5 fw-bold">Sự kiện nội bộ</h1>
-        <p class="lead text-secondary mb-0">Khám phá các sự kiện sắp diễn ra và đăng ký tham gia.</p>
-    </header>
-    <asp:Panel ID="EmptyPanel" runat="server" CssClass="alert alert-light border" Visible="false">
-        Hiện chưa có sự kiện nào được công bố.
-    </asp:Panel>
-    <div class="row g-4">
-        <asp:Repeater ID="EventsRepeater" runat="server">
-            <ItemTemplate>
-                <div class="col-12 col-md-6 col-xl-4">
-                    <article class="card event-card">
-                        <div class="card-body d-flex flex-column p-4">
-                            <p class="event-meta mb-2"><%#: Eval("StartAt", "{0:dd/MM/yyyy HH:mm}") %></p>
-                            <h2 class="card-title h4"><%#: Eval("Title") %></h2>
-                            <p class="event-meta mb-2"><%#: Eval("Location") %></p>
-                            <p class="card-text text-secondary flex-grow-1"><%#: Eval("Description") %></p>
-                            <a class="btn btn-primary align-self-start" href='<%# ResolveUrl("~/EventDetails.aspx?id=" + Eval("EventId")) %>'>Xem chi tiết</a>
-                        </div>
-                    </article>
+    <section class="hero-panel rounded-4 p-4 p-md-5 mb-4">
+        <p class="text-uppercase small fw-semibold mb-2">Kết nối · Chia sẻ · Phát triển</p>
+        <h1 class="display-5 fw-bold mb-3">Sự kiện nội bộ, gần nhau hơn</h1>
+        <p class="lead mb-4">Khám phá hoạt động sắp diễn ra trong tổ chức và đăng ký tham gia chỉ với vài bước.</p>
+        <a class="btn btn-light btn-lg" href="<%= ResolveUrl("~/Events.aspx") %>">Khám phá sự kiện</a>
+    </section>
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5">Khám phá</h2>
+                    <p class="text-secondary mb-0">Xem thời gian, địa điểm và thông tin của các sự kiện đã công bố.</p>
                 </div>
-            </ItemTemplate>
-        </asp:Repeater>
+            </section>
+        </div>
+        <div class="col-12 col-md-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5">Tham gia</h2>
+                    <p class="text-secondary mb-0">Tạo tài khoản để đăng ký sự kiện bằng thông tin của bạn.</p>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-md-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5">Theo dõi</h2>
+                    <p class="text-secondary mb-0">Đăng nhập để xem các sự kiện bạn đã đăng ký.</p>
+                </div>
+            </section>
+        </div>
     </div>
 </asp:Content>

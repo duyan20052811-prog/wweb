@@ -1,9 +1,9 @@
 using System;
 using System.Data.SqlClient;
 using System.Web;
-using EventPortal.Services;
+using EventHub.Services;
 
-namespace EventPortal
+namespace EventHub
 {
     public partial class SetupPage : System.Web.UI.Page
     {
@@ -31,8 +31,13 @@ namespace EventPortal
                 SetupPanel.Visible = false;
                 CompletePanel.Visible = true;
             }
-            catch (SqlException exception) when (exception.Number == 51001)
+            catch (SqlException exception)
             {
+                if (exception.Number != 51001)
+                {
+                    throw;
+                }
+
                 SetupPanel.Visible = false;
                 AlreadyConfiguredPanel.Visible = true;
             }

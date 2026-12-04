@@ -1,4 +1,4 @@
-<%@ Page Title="Đã xảy ra lỗi" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Error.aspx.cs" Inherits="EventPortal.ErrorPage" %>
+<%@ Page Title="Đã xảy ra lỗi" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="Error.aspx.cs" Inherits="EventHub.ErrorPage" %>
 <asp:Content ID="Title" ContentPlaceHolderID="TitleContent" runat="server">Đã xảy ra lỗi</asp:Content>
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
     <div class="alert alert-warning">

@@ -1,6 +1,6 @@
 using System;
 
-namespace EventPortal
+namespace EventHub
 {
     public partial class ErrorPage : System.Web.UI.Page
     {

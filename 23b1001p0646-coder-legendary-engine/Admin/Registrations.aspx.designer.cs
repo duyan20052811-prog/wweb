@@ -1,4 +1,4 @@
-namespace EventPortal.Admin
+namespace EventHub.Admin
 {
     public partial class RegistrationsPage
     {

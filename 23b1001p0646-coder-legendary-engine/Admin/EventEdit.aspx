@@ -1,4 +1,4 @@
-<%@ Page Title="Thông tin sự kiện" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="EventEdit.aspx.cs" Inherits="EventPortal.Admin.EventEditPage" %>
+<%@ Page Title="Thông tin sự kiện" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="EventEdit.aspx.cs" Inherits="EventHub.Admin.EventEditPage" %>
 <asp:Content ID="Title" ContentPlaceHolderID="TitleContent" runat="server">Thông tin sự kiện</asp:Content>
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
     <section class="form-panel mx-auto">

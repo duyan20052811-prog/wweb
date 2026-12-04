@@ -1,7 +1,7 @@
 using System;
 using System.Web.Security;
 
-namespace EventPortal
+namespace EventHub
 {
     public partial class LogoutPage : System.Web.UI.Page
     {

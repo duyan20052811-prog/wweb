@@ -1,4 +1,4 @@
-namespace EventPortal
+namespace EventHub
 {
     public partial class LogoutPage
     {

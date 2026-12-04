@@ -1,3 +1,12 @@
+SET ANSI_NULLS ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET QUOTED_IDENTIFIER ON;
+SET NUMERIC_ROUNDABORT OFF;
+GO
+
 IF DB_ID(N'InternalEvents') IS NULL
 BEGIN
     CREATE DATABASE InternalEvents;
@@ -41,6 +50,43 @@ BEGIN
 
     CREATE UNIQUE INDEX UX_Registrations_Event_Email ON dbo.Registrations (EventId, Email);
     CREATE INDEX IX_Registrations_Event ON dbo.Registrations (EventId, CreatedAt);
+END;
+GO
+
+IF OBJECT_ID(N'dbo.Attendees', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Attendees
+    (
+        AttendeeId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Attendees PRIMARY KEY,
+        FullName NVARCHAR(150) NOT NULL,
+        Email NVARCHAR(254) NOT NULL,
+        PasswordSalt VARCHAR(64) NOT NULL,
+        PasswordHash VARCHAR(128) NOT NULL,
+        CreatedAt DATETIME2(0) NOT NULL CONSTRAINT DF_Attendees_CreatedAt DEFAULT (GETDATE()),
+        CONSTRAINT UQ_Attendees_Email UNIQUE (Email)
+    );
+END;
+GO
+
+IF COL_LENGTH(N'dbo.Registrations', N'AttendeeId') IS NULL
+BEGIN
+    ALTER TABLE dbo.Registrations ADD AttendeeId INT NULL;
+END;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = N'FK_Registrations_Attendees')
+BEGIN
+    ALTER TABLE dbo.Registrations
+        ADD CONSTRAINT FK_Registrations_Attendees
+        FOREIGN KEY (AttendeeId) REFERENCES dbo.Attendees(AttendeeId);
+END;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.Registrations') AND name = N'UX_Registrations_Event_Attendee')
+BEGIN
+    CREATE UNIQUE INDEX UX_Registrations_Event_Attendee
+        ON dbo.Registrations (EventId, AttendeeId)
+        WHERE AttendeeId IS NOT NULL;
 END;
 GO
 

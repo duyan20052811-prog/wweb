@@ -1,8 +1,8 @@
 using System;
 using System.Web;
-using EventPortal.Services;
+using EventHub.Services;
 
-namespace EventPortal.Admin
+namespace EventHub.Admin
 {
     public partial class RegistrationsPage : System.Web.UI.Page
     {
