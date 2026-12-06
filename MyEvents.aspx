@@ -11,7 +11,7 @@
               <td><%#: Eval("Title") %></td>
               <td><%#: Eval("StartTime", "{0:dd/MM/yyyy HH:mm}") %></td>
               <td><%#: Eval("Location") %></td>
-              <td><asp:LinkButton runat="server" CommandName="cancel" CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Hủy đăng ký?');">Hủy đăng ký</asp:LinkButton></td>
+              <td><asp:LinkButton runat="server" CommandName="cancel" CommandArgument='<%# Eval("RegistrationId") %>' CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Hủy đăng ký?');">Hủy đăng ký</asp:LinkButton></td>
             </tr>
           </ItemTemplate>
         </asp:Repeater>

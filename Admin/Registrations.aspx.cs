@@ -1,21 +1,30 @@
 ﻿using System;
-using System.Data.SqlClient;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using EventHub.Repositories;
 using EventHub.Services;
 
-public partial class AdminRegistrationsPage : Page
+public partial class AdminRegistrationsPage : AdminPage
 {
     protected void Page_Load(object sender, EventArgs e)
     {
-        SampleEvent ev = SampleData.Find(Request.QueryString["id"]);
-        litEvent.Text = ev == null ? "Danh sách mẫu" : ev.Title;
         if (!IsPostBack)
         {
-            rptPeople.DataSource = new[] {
-                new { Code = "NV001", Name = "Nhân viên mẫu A", Department = "Kỹ thuật", Email = "a@example.com", Role = "Quản trị" },
-                new { Code = "NV002", Name = "Nhân viên mẫu B", Department = "Nhân sự", Email = "b@example.com", Role = "Nhân viên" }
-            };
+            int eventId;
+            if (Int32.TryParse(Request.QueryString["id"], out eventId))
+            {
+                var item = new EventService().GetById(eventId);
+                if (item != null)
+                {
+                    litEvent.Text = item.Title;
+                    rptPeople.DataSource = new EventRepository().GetRegistrations(eventId);
+                }
+                else
+                    lblMessage.Text = "Không tìm thấy sự kiện.";
+            }
+            else
+            {
+                litEvent.Text = "Tất cả người tham gia";
+                rptPeople.DataSource = new EventRepository().GetRegistrations();
+            }
             rptPeople.DataBind();
         }
     }

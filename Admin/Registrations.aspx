@@ -16,10 +16,11 @@
       <tbody>
         <asp:Repeater ID="rptPeople" runat="server">
           <ItemTemplate>
-            <tr><td><%#: Eval("Code") %></td><td><%#: Eval("Name") %></td><td><%#: Eval("Department") %></td><td><%#: Eval("Email") %></td></tr>
+            <tr><td><%#: Eval("Code") %></td><td><%#: Eval("FullName") %></td><td><%#: Eval("Department") %></td><td><%#: Eval("Email") %></td></tr>
           </ItemTemplate>
         </asp:Repeater>
       </tbody>
     </table>
   </div>
+  <asp:Label ID="lblMessage" runat="server" CssClass="d-block mt-3" />
 </asp:Content>

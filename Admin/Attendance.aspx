@@ -8,6 +8,9 @@
     <li class="nav-item"><a class="nav-link" href="Attendance.aspx">Điểm danh</a></li>
   </ul>
   <h2 class="mb-3">Quản lý điểm danh</h2>
+  <label class="form-label" for="ddlEvent">Sự kiện</label>
+  <asp:DropDownList ID="ddlEvent" runat="server" CssClass="form-select mb-3"
+    AutoPostBack="true" OnSelectedIndexChanged="ddlEvent_SelectedIndexChanged" />
   <p>Có mặt: <strong id="presentCount"></strong>
     <button type="button" id="checkAll" class="btn btn-sm btn-outline-primary ms-3">Chọn tất cả</button></p>
   <div class="table-responsive bg-white rounded-3 shadow-sm p-3">
@@ -16,7 +19,14 @@
       <tbody>
         <asp:Repeater ID="rptAttend" runat="server">
           <ItemTemplate>
-            <tr><td><%#: Eval("Code") %></td><td><%#: Eval("Name") %></td><td><%#: Eval("Department") %></td><td><asp:CheckBox runat="server" CssClass="attend" /></td></tr>
+            <tr>
+              <td><%#: Eval("Code") %></td><td><%#: Eval("FullName") %></td>
+              <td><%#: Eval("Department") %></td>
+              <td>
+                <asp:HiddenField ID="hidRegistrationId" runat="server" Value='<%# Eval("Id") %>' />
+                <asp:CheckBox ID="chkPresent" runat="server" CssClass="attend" Checked='<%# Eval("IsPresent") %>' />
+              </td>
+            </tr>
           </ItemTemplate>
         </asp:Repeater>
       </tbody>

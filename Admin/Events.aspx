@@ -24,7 +24,8 @@
               <td>
                 <a class="btn btn-sm btn-outline-primary" href='EventForm.aspx?id=<%# Eval("Id") %>'>Sửa</a>
                 <a class="btn btn-sm btn-outline-secondary" href='Registrations.aspx?id=<%# Eval("Id") %>'>Người đăng ký</a>
-                <asp:LinkButton runat="server" CommandName="delete" CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Xóa sự kiện này?');">Xóa</asp:LinkButton>
+                <a class="btn btn-sm btn-outline-info" href='Attendance.aspx?id=<%# Eval("Id") %>'>Điểm danh</a>
+                <asp:LinkButton runat="server" CommandName="delete" CommandArgument='<%# Eval("Id") %>' CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Xóa sự kiện này?');">Xóa</asp:LinkButton>
               </td>
             </tr>
           </ItemTemplate>
