@@ -33,27 +33,3 @@ document.querySelectorAll('.show-password').forEach(function (check) {
   });
   count();
 })();
-(function () {
-    const path = window.location.pathname.toLowerCase();
-
-    document.querySelectorAll(".site-nav .nav-link").forEach(function (link) {
-        const target = new URL(link.href).pathname.toLowerCase();
-
-        const active =
-            target === path ||
-            (target.endsWith("/default.aspx") && path === "/") ||
-            (target.endsWith("/admin/dashboard.aspx") &&
-                path.includes("/admin/")) ||
-            (target.endsWith("/events.aspx") &&
-                path.endsWith("/eventdetail.aspx"));
-
-        link.classList.toggle("fw-bold", active);
-        link.classList.toggle("text-decoration-underline", active);
-
-        if (active) {
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-    });
-})();
