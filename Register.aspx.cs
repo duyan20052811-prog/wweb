@@ -8,6 +8,26 @@ public partial class RegisterPage : Page
 {
     protected void btnCreate_Click(object sender, EventArgs e)
     {
-        if (Page.IsValid) lblMessage.Text = "Giao diện mẫu: chức năng tạo tài khoản chưa được nối.";
+        if (!Page.IsValid) return;
+        try
+        {
+            new UserService().Register(
+                txtCode.Text, txtName.Text, ddlDepartment.SelectedValue,
+                txtEmail.Text, txtPassword.Text);
+            lblMessage.Text = "Tạo tài khoản thành công. Bạn có thể đăng nhập.";
+            txtPassword.Text = "";
+            txtConfirm.Text = "";
+        }
+        catch (ArgumentException ex)
+        {
+            lblMessage.Text = Server.HtmlEncode(ex.Message);
+        }
+        catch (SqlException ex)
+        {
+            if (ex.Number == 2627 || ex.Number == 2601)
+                lblMessage.Text = "Mã nhân viên hoặc email đã được sử dụng.";
+            else
+                throw;
+        }
     }
 }

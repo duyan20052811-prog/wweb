@@ -136,7 +136,7 @@
 
                             <td><%#: Eval("Code") %></td>
 
-                            <td><%#: Eval("Name") %></td>
+                            <td><%#: Eval("FullName") %></td>
 
                             <td><%#: Eval("Department") %></td>
 
@@ -159,6 +159,11 @@
         ← Về danh sách sự kiện
 
     </a>
+
+    <asp:Label
+        ID="lblMessage"
+        runat="server"
+        CssClass="d-block mt-3" />
 
     <script src='<%= ResolveUrl("~/Scripts/admin/registrations.js") %>'></script>
 

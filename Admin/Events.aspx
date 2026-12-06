@@ -161,6 +161,11 @@
                                     Người đăng ký
                                 </a>
 
+                                <a class="btn btn-sm btn-outline-info"
+                                   href='Attendance.aspx?id=<%# Eval("Id") %>'>
+                                    Điểm danh
+                                </a>
+
                                 <asp:LinkButton
                                     runat="server"
                                     CommandName="delete"

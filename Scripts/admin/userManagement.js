@@ -98,9 +98,10 @@ function confirmLockUser(button) {
     const row = button.closest("tr");
     const code = row.cells[0].textContent.trim();
     const name = row.cells[1].textContent.trim();
+    const action = button.textContent.trim().toLowerCase();
 
     return confirm(
-        'Bạn có chắc chắn muốn khóa tài khoản "' +
+        'Bạn có chắc chắn muốn ' + action + ' tài khoản "' +
         name + '" (' + code + ') không?'
     );
 }

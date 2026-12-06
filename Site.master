@@ -20,6 +20,7 @@
           <a runat="server" class="nav-link text-white" href="~/Admin/Dashboard.aspx">Quản trị</a>
           <a runat="server" class="nav-link text-white" href="~/Login.aspx">Đăng nhập</a>
           <a runat="server" class="nav-link text-white" href="~/Register.aspx">Đăng ký</a>
+          <a runat="server" class="nav-link text-white" href="~/Login.aspx?logout=1">Đăng xuất</a>
         </div>
       </div>
     </nav>

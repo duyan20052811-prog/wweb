@@ -110,6 +110,7 @@
                                 <asp:LinkButton
                                     runat="server"
                                     CommandName="cancel"
+                                    CommandArgument='<%# Eval("RegistrationId") %>'
                                     CssClass="btn btn-sm btn-outline-danger"
                                     OnClientClick="return confirmCancel(this);">
 

@@ -9,6 +9,11 @@ public partial class EventDetailPage : Page
     protected void Page_Load(object sender, EventArgs e)
     {
         if (IsPostBack) return;
+        if (Session["UserName"] != null)
+        {
+            txtName.Text = Convert.ToString(Session["UserName"]);
+            txtEmail.Text = Convert.ToString(Session["UserEmail"]);
+        }
         string id = Request.QueryString["id"];
         int number;
         int.TryParse(id, out number);
@@ -16,7 +21,7 @@ public partial class EventDetailPage : Page
         try
         {
             var item = new EventService().GetUpcoming().Find(x => x.Id.ToString() == id);
-            if (item != null) { Fill(item.Title, item.StartTime, item.Location, "", "Số chỗ: " + item.Capacity); return; }
+            if (item != null) { Fill(item.Title, item.StartTime, item.Location, item.Description, "Số chỗ: " + item.Capacity); return; }
         }
         catch (SqlException)
         {
@@ -40,7 +45,21 @@ public partial class EventDetailPage : Page
     {
         int id;
         if (!Page.IsValid || !int.TryParse(Request.QueryString["id"], out id)) return;
-        try { lblMessage.Text = new EventService().Register(id, txtName.Text, txtEmail.Text); }
+        int? userId = Session["UserId"] is int ? (int?)Session["UserId"] : null;
+        string name = txtName.Text;
+        string email = txtEmail.Text;
+        if (userId.HasValue)
+        {
+            var user = new UserService().GetById(userId.Value);
+            if (user == null || !user.IsActive)
+            {
+                lblMessage.Text = "Tài khoản không còn hoạt động. Đăng nhập lại.";
+                return;
+            }
+            name = user.Name;
+            email = user.Email;
+        }
+        try { lblMessage.Text = new EventService().Register(id, name, email, userId); }
         catch (SqlException) { lblMessage.Text = "Chưa kết nối được database."; }
     }
 }

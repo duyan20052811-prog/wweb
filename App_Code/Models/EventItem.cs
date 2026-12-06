@@ -9,5 +9,8 @@ namespace EventHub.Models
         public string Location { get; set; }
         public DateTime StartTime { get; set; }
         public int Capacity { get; set; }
+        public string Description { get; set; }
+        public int Registered { get; set; }
+        public int RegistrationId { get; set; }
     }
 }
