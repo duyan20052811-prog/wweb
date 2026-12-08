@@ -1,31 +1,32 @@
 ﻿(function () {
     const list = document.getElementById("eventList");
-    const box = document.getElementById("eventSearch");
+    const search = document.getElementById("eventSearch");
     const status = document.getElementById("eventStatus");
     const filter = document.getElementById("eventFilter");
     const sort = document.getElementById("eventSort");
     const reset = document.getElementById("btnReset");
 
-    if (!list || !box || !status) return;
+    if (!list || !search || !status || !filter || !sort || !reset) return;
 
     let timer;
-    let latest = 0;
+    let latestRequest = 0;
+    let loading = false;
     let events = [];
 
-    function add(parent, tag, cls, text) {
-        const el = document.createElement(tag);
-        el.className = cls;
+    function add(parent, tag, className, text) {
+        const element = document.createElement(tag);
+        element.className = className;
 
         if (text !== undefined) {
-            el.textContent = text;
+            element.textContent = text;
         }
 
-        parent.appendChild(el);
-        return el;
+        parent.appendChild(element);
+        return element;
     }
 
     function parseDate(value) {
-        const parts = value.split(/[/ :]/);
+        const parts = value.trim().split(/[/ :]/);
 
         return new Date(
             Number(parts[2]),
@@ -37,163 +38,131 @@
     }
 
     function render() {
+        if (loading) return;
+
         let result = [...events];
 
         if (filter.value === "available") {
-            result = result.filter(e => e.Remaining > 0);
-        }
-
-        if (filter.value === "full") {
-            result = result.filter(e => e.Remaining <= 0);
+            result = result.filter(event => event.Remaining > 0);
+        } else if (filter.value === "full") {
+            result = result.filter(event => event.Remaining <= 0);
         }
 
         switch (sort.value) {
             case "name":
-                result.sort((a, b) =>
-                    a.Title.localeCompare(b.Title, "vi")
-                );
+                result.sort((a, b) => a.Title.localeCompare(b.Title, "vi"));
                 break;
-
             case "date":
-                result.sort((a, b) =>
-                    parseDate(a.Time) - parseDate(b.Time)
-                );
+                result.sort((a, b) => parseDate(a.Time) - parseDate(b.Time));
                 break;
-
             case "remaining":
-                result.sort((a, b) =>
-                    b.Remaining - a.Remaining
-                );
+                result.sort((a, b) => b.Remaining - a.Remaining);
                 break;
         }
 
         list.textContent = "";
-
         status.textContent = result.length
             ? "Tìm thấy " + result.length + " sự kiện."
             : "Không có sự kiện phù hợp.";
 
-        result.forEach(function (e) {
-            const col = add(
-                list,
-                "div",
-                "col-12 col-md-6 col-lg-4"
-            );
+        result.forEach(function (event) {
+            const column = add(list, "div", "col-12 col-md-6 col-lg-4");
+            const card = add(column, "div", "card event-card h-100");
+            const image = add(card, "img", "event-img");
+            const imageNumber = ((Number(event.Id) + 2) % 3) + 1;
 
-            const card = add(
-                col,
-                "div",
-                "card event-card h-100"
-            );
-
-            const img = add(card, "img", "event-img");
-
-            img.src =
-                "Images/event-" +
-                ((Number(e.Id) + 2) % 3 + 1) +
-                ".jpg";
-
-            img.alt = e.Title;
-            img.loading = "lazy";
+            image.src = "Images/event-" + imageNumber + ".jpg";
+            image.alt = event.Title;
+            image.loading = "lazy";
 
             const body = add(card, "div", "card-body");
 
-            add(body, "h5", "card-title", e.Title);
-            add(body, "p", "mb-1", "Thời gian: " + e.Time);
-            add(body, "p", "mb-1", "Địa điểm: " + e.Location);
+            add(body, "h5", "card-title", event.Title);
+            add(body, "p", "mb-1", "Thời gian: " + event.Time);
+            add(body, "p", "mb-1", "Địa điểm: " + event.Location);
 
-            if (e.Remaining > 0) {
-                add(
-                    body,
-                    "p",
-                    "text-success fw-bold",
-                    "Còn " + e.Remaining + " chỗ"
-                );
-            } else {
-                add(
-                    body,
-                    "p",
-                    "text-danger fw-bold",
-                    "Đã hết chỗ"
-                );
-            }
+            const hasSeats = event.Remaining > 0;
+
+            add(
+                body,
+                "p",
+                hasSeats ? "text-success fw-bold" : "text-danger fw-bold",
+                hasSeats ? "Còn " + event.Remaining + " chỗ" : "Đã hết chỗ"
+            );
 
             const link = add(
                 body,
                 "a",
                 "btn btn-primary",
-                e.Remaining > 0
-                    ? "Xem và đăng ký"
-                    : "Xem chi tiết"
+                hasSeats ? "Xem và đăng ký" : "Xem chi tiết"
             );
 
-            link.href =
-                "EventDetail.aspx?id=" +
-                encodeURIComponent(e.Id);
+            link.href = "EventDetail.aspx?id=" + encodeURIComponent(event.Id);
         });
     }
 
-    function load() {
-        const request = ++latest;
+    async function load() {
+        const request = ++latestRequest;
+        const url = new URL(list.dataset.api, window.location.href);
 
+        url.searchParams.set("q", search.value.trim());
+        loading = true;
         status.textContent = "Đang tải sự kiện...";
-        list.textContent = "";
 
-        fetch(
-            list.dataset.api +
-            "?q=" +
-            encodeURIComponent(box.value.trim())
-        )
-            .then(function (response) {
-                if (!response.ok) {
-                    throw new Error(response.status);
-                }
+        try {
+            const response = await fetch(url, { cache: "no-store" });
 
-                return response.json();
-            })
-            .then(function (data) {
-                if (request !== latest) return;
+            if (!response.ok) {
+                throw new Error("Không tải được danh sách sự kiện.");
+            }
 
-                if (!Array.isArray(data)) {
-                    throw new Error("Dữ liệu không hợp lệ");
-                }
+            const data = await response.json();
 
-                events = data;
-                render();
-            })
-            .catch(function () {
-                if (request !== latest) return;
+            if (request !== latestRequest) return;
 
-                events = [];
-                list.textContent = "";
-                status.textContent =
-                    "Không tải được danh sách sự kiện. Vui lòng thử lại.";
-            });
+            if (!Array.isArray(data)) {
+                throw new Error("Dữ liệu sự kiện không hợp lệ.");
+            }
+
+            events = data;
+            loading = false;
+            render();
+        } catch {
+            if (request !== latestRequest) return;
+
+            events = [];
+            loading = false;
+            list.textContent = "";
+            status.textContent = "Không tải được danh sách sự kiện. Vui lòng thử lại.";
+        }
     }
 
-    box.addEventListener("input", function () {
+    search.addEventListener("input", function () {
         clearTimeout(timer);
-        latest++;
-
+        latestRequest++;
+        loading = true;
         status.textContent = "Đang tìm kiếm...";
         timer = setTimeout(load, 300);
     });
 
     filter.addEventListener("change", render);
-
     sort.addEventListener("change", render);
 
-    reset.addEventListener("click", function (e) {
-    e.preventDefault();
+    reset.addEventListener("click", function (event) {
+        event.preventDefault();
+        clearTimeout(timer);
+        search.value = "";
+        filter.selectedIndex = 0;
+        sort.selectedIndex = 0;
+        load();
+    });
 
-    clearTimeout(timer);
-
-    box.value = "";
-    filter.selectedIndex = 0;
-    sort.selectedIndex = 0;
-
-    load();
-});
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            clearTimeout(timer);
+            load();
+        }
+    });
 
     load();
 })();

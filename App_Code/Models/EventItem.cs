@@ -11,6 +11,7 @@ namespace EventHub.Models
         public int Capacity { get; set; }
         public string Description { get; set; }
         public int Registered { get; set; }
+        public int Remaining { get { return Math.Max(0, Capacity - Registered); } }
         public int RegistrationId { get; set; }
     }
 }
