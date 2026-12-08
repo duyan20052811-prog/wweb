@@ -17,8 +17,9 @@ namespace EventHub.Repositories
             var list = new List<EventItem>();
             using (var con = new SqlConnection(_cs))
             using (var cmd = new SqlCommand(
-                "SELECT Id, Title, Location, StartTime, Capacity, Description FROM dbo.Events " +
-                "WHERE StartTime >= GETDATE() ORDER BY StartTime", con))
+                "SELECT e.Id, e.Title, e.Location, e.StartTime, e.Capacity, e.Description, " +
+                "(SELECT COUNT(*) FROM dbo.Registrations r WHERE r.EventId=e.Id) " +
+                "FROM dbo.Events e WHERE e.StartTime >= GETDATE() ORDER BY e.StartTime", con))
             {
                 con.Open();
                 using (var r = cmd.ExecuteReader())
@@ -32,7 +33,8 @@ namespace EventHub.Repositories
                             Location = r.GetString(2),
                             StartTime = r.GetDateTime(3),
                             Capacity = r.GetInt32(4),
-                            Description = r.GetString(5)
+                            Description = r.GetString(5),
+                            Registered = r.GetInt32(6)
                         });
                     }
                 }
