@@ -28,6 +28,16 @@
 
     <h2 class="mb-4">Quản lý điểm danh</h2>
 
+    <label class="form-label" for="ddlEvent">Sự kiện</label>
+
+    <asp:DropDownList
+        ID="ddlEvent"
+        runat="server"
+        ClientIDMode="Static"
+        CssClass="form-select mb-3"
+        AutoPostBack="true"
+        OnSelectedIndexChanged="ddlEvent_SelectedIndexChanged" />
+
     <div class="row g-3 mb-4">
 
         <div class="col-4">
@@ -230,7 +240,7 @@
 
                             <td><%#: Eval("Code") %></td>
 
-                            <td><%#: Eval("Name") %></td>
+                            <td><%#: Eval("FullName") %></td>
 
                             <td><%#: Eval("Department") %></td>
 
@@ -239,7 +249,12 @@
                                 <asp:CheckBox
                                     ID="chkPresent"
                                     runat="server"
-                                    CssClass="attendance-checkbox" />
+                                    CssClass="attendance-checkbox attend"
+                                    Checked='<%# Eval("IsPresent") %>' />
+                                <asp:HiddenField
+                                    ID="hidRegistrationId"
+                                    runat="server"
+                                    Value='<%# Eval("Id") %>' />
 
                             </td>
 

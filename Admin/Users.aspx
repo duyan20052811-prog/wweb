@@ -26,7 +26,10 @@
 
     </ul>
 
-    <h2 class="mb-4">Quản lý người dùng</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Quản lý người dùng</h2>
+        <a class="btn btn-success" href="UserForm.aspx">+ Thêm người dùng</a>
+    </div>
 
     <div class="card shadow-sm mb-4">
 
@@ -133,6 +136,7 @@
                     <th>Phòng ban</th>
                     <th>Email</th>
                     <th>Vai trò</th>
+                    <th>Trạng thái</th>
                     <th>Thao tác</th>
                 </tr>
 
@@ -157,18 +161,36 @@
 
                             <td><%#: Eval("Email") %></td>
 
-                            <td><%#: Eval("Role") %></td>
+                            <td><%#: Eval("RoleDisplay") %></td>
+
+                            <td><%# (bool)Eval("IsActive") ? "Hoạt động" : "Đã khóa" %></td>
 
                             <td>
 
+                                <a class="btn btn-sm btn-outline-primary"
+                                   href='UserForm.aspx?id=<%# Eval("Id") %>'>
+                                    Sửa
+                                </a>
+
                                 <asp:LinkButton
                                     runat="server"
-                                    CommandName="lock"
-                                    CommandArgument='<%# Eval("Code") %>'
+                                    CommandName="toggle-active"
+                                    CommandArgument='<%# Eval("Id") %>'
                                     CssClass="btn btn-sm btn-outline-danger"
                                     OnClientClick="return confirmLockUser(this);">
 
-                                    Khóa
+                                    <%# (bool)Eval("IsActive") ? "Khóa" : "Mở khóa" %>
+
+                                </asp:LinkButton>
+
+                                <asp:LinkButton
+                                    runat="server"
+                                    CommandName="delete"
+                                    CommandArgument='<%# Eval("Id") %>'
+                                    CssClass="btn btn-sm btn-outline-secondary"
+                                    OnClientClick="return confirm('Xóa người dùng này?');">
+
+                                    Xóa
 
                                 </asp:LinkButton>
 
