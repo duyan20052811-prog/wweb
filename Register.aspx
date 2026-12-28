@@ -21,6 +21,36 @@
 
         <span id="codeError" class="text-danger small"></span>
 
+        <label class="form-label mt-2" for="txtAccessCode">
+            Mã Định Danh Truy Cập
+        </label>
+
+        <asp:TextBox
+            ID="txtAccessCode"
+            runat="server"
+            ClientIDMode="Static"
+            CssClass="form-control"
+            MaxLength="6" />
+
+        <span id="accessCodeError" class="text-danger small"></span>
+
+        <asp:RequiredFieldValidator
+            runat="server"
+            ControlToValidate="txtAccessCode"
+            ErrorMessage="Nhập mã định danh truy cập"
+            EnableClientScript="false"
+            CssClass="text-danger"
+            Display="Dynamic" />
+
+        <asp:RegularExpressionValidator
+            runat="server"
+            ControlToValidate="txtAccessCode"
+            ValidationExpression="^[A-Za-z]{2}[0-9]{4}$"
+            ErrorMessage="Mã phải gồm 2 chữ cái đầu và 4 chữ số"
+            EnableClientScript="false"
+            CssClass="text-danger"
+            Display="Dynamic" />
+
         <asp:RequiredFieldValidator
             runat="server"
             ControlToValidate="txtCode"

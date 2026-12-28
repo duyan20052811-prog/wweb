@@ -3,9 +3,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const txtName = document.getElementById("txtName");
     const txtEmail = document.getElementById("txtEmail");
     const txtPassword = document.getElementById("txtPassword");
+    const txtAccessCode = document.getElementById("txtAccessCode");
     const txtConfirm = document.getElementById("txtConfirm");
 
-    if (!txtCode || !txtName || !txtEmail || !txtPassword || !txtConfirm) return;
+    if (!txtCode || !txtName || !txtEmail || !txtPassword || !txtConfirm || !txtAccessCode) return;
 
     const form = txtCode.closest("form");
 
@@ -23,6 +24,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? "Vui lòng nhập mã nhân viên."
                 : ""
         );
+    }
+
+    function validateAccessCode() {
+        const value = txtAccessCode.value.trim();
+        const pattern = /^[A-Za-z]{2}[0-9]{4}$/;
+        let message = "";
+
+        if (!value) {
+            message = "Vui lòng nhập mã định danh truy cập.";
+        } else if (!pattern.test(value)) {
+            message = "Mã phải gồm 2 chữ cái đầu và 4 chữ số.";
+        }
+
+        return showError(txtAccessCode, "accessCodeError", message);
     }
 
     function validateName() {
@@ -75,6 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     txtCode.addEventListener("input", validateCode);
+    txtAccessCode.addEventListener("input", validateAccessCode);
     txtName.addEventListener("input", validateName);
     txtEmail.addEventListener("input", validateEmail);
 
@@ -91,6 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", function (e) {
         const results = [
             validateCode(),
+            validateAccessCode(),
             validateName(),
             validateEmail(),
             validatePassword(),

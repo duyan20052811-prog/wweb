@@ -6,9 +6,32 @@ using EventHub.Services;
 
 public partial class RegisterPage : Page
 {
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            if (Session["AccessCode"] != null)
+                txtAccessCode.Text = Convert.ToString(Session["AccessCode"]);
+            return;
+        }
+
+        string accessCode = txtAccessCode.Text.Trim().ToUpperInvariant();
+        if (System.Text.RegularExpressions.Regex.IsMatch(accessCode, @"^[A-Z]{2}[0-9]{4}$"))
+            Session["AccessCode"] = accessCode;
+    }
+
     protected void btnCreate_Click(object sender, EventArgs e)
     {
         if (!Page.IsValid) return;
+
+        string accessCode = txtAccessCode.Text.Trim().ToUpperInvariant();
+        if (!System.Text.RegularExpressions.Regex.IsMatch(accessCode, @"^[A-Z]{2}[0-9]{4}$"))
+        {
+            lblMessage.Text = "Mã định danh truy cập không hợp lệ.";
+            return;
+        }
+        Session["AccessCode"] = accessCode;
+
         try
         {
             new UserService().Register(
